@@ -560,7 +560,7 @@ namespace MetaRPC.CTrader
         public override string ToString() => "CTraderAccount(" + GrpcServer + (IsTrial ? ", trial" : "") + ", " + ConnectionIds.Count + " connection(s))";
 
         internal const string ClientClosed = "CLIENT_CLOSED";
-        private static ApiException Closed(string operation = "", string clientRequestId = "", string connectionId = "") =>
+        internal static ApiException Closed(string operation = "", string clientRequestId = "", string connectionId = "") =>
             new ApiException(ClientClosed, ClientClosed + ": this account object is disposed. This call was not sent.", StatusCode.Cancelled, null, operation, clientRequestId, connectionId);
 
         internal static string RequestId(string given)
